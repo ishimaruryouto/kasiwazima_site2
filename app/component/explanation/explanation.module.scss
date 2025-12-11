@@ -1,0 +1,31 @@
+@use "../../Scss//variables" as *;
+
+.wave_wrap {
+    position: relative;
+    overflow: hidden;
+    width: 100vw;
+
+    hei &::before {
+        position: absolute;
+        top: -150%;
+        left: -50%;
+        border-radius: 50% 50% / 50% 70%;
+        width: 200%;
+        height: 200%;
+        content: "";
+        background-color: #3168dd;
+        animation: wave linear 6s infinite;
+    }
+}
+
+
+
+@keyframes wave {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
