@@ -1,0 +1,103 @@
+@use "../../Scss/variables" as *;
+
+.wrapper {
+    position: relative;
+    font-family: $head-font-family;
+}
+
+/* イルカ動画エリア（背景） */
+.video_wrap {
+    position: relative;
+    width: 100%;
+    height: 100vh; // 背景として画面いっぱいならこれ
+
+    overflow: hidden; // 動画がはみ出しても隠す
+
+    video {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover; // 背景ぽく見せる超重要！
+        z-index: -1; // 背景に回す
+    }
+
+    p {
+        position: absolute;
+        left: clamp(16px, 10vw, 140px);
+        bottom: 40px;
+        margin: 0;
+        color: #fff;
+        font-size: 14px;
+        z-index: 1;
+        text-shadow: 0 3px 10px rgba(0, 0, 0, 0.4);
+    }
+}
+
+/* 左側の大見出し “Today’s dolphin appearance rate” */
+.h2 {
+    position: absolute;
+    top: 140px;
+    left: clamp(16px, 10vw, 140px);
+    margin: 0;
+    color: #ffffff;
+    font-weight: 700;
+    font-size: clamp(40px, 6vw, 80px);
+    line-height: 1.2;
+    max-width: 380px;
+    z-index: 2;
+    text-shadow: 0 3px 12px rgba(0, 0, 0, 0.6);
+}
+
+/* 見出しのすぐ下に入るリード文 */
+.h2+p {
+    position: absolute;
+    top: 550px;
+    left: clamp(16px, 10vw, 140px);
+    margin: 0;
+    color: #ffffff;
+    font-size: 1.6rem;
+    letter-spacing: 0.08em;
+    z-index: 2;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.6);
+}
+
+/* 右側の「天気 / 水温 / 波 / 風 / 季節」ブロック */
+.appearance_wrap {
+    position: absolute;
+    top: 200px;
+    right: clamp(32px, 12vw, 180px);
+    color: #ffffff;
+    z-index: 3;
+    font-size: 1.4rem;
+    line-height: 1.9;
+
+    /* 右側の丸いイルカアイコン（GOOD / FAIR / POOR 切り替え） */
+    :global(img[alt^="イルカ出現率"]) {
+        position: absolute;
+        top: -50px;
+        // right: clamp(40px, 13vw, 200px);
+        border-radius: 50%;
+        object-fit: contain;
+        z-index: 4;
+        box-shadow: 0 18px 36px rgba(0, 0, 0, 0.35);
+    }
+
+    ul {
+        position: absolute;
+        top: 200px;
+        left: 0;
+        line-height: 2.5;
+    }
+
+    li {
+        display: flex;
+        justify-content: space-between;
+        font-size: 1.8rem;
+        gap: 32px;
+        white-space: nowrap;
+    }
+
+
+}

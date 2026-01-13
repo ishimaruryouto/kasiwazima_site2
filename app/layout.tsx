@@ -1,8 +1,16 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
+import { IBM_Plex_Sans_JP } from "next/font/google";
+
 import "./globals.css";
 
 import Header from "./component/header/header";
+
+// フォントの種類
+const ibm = IBM_Plex_Sans_JP({
+  weight: ["400", "500", "700"],
+  subsets: ["latin"],
+});
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -26,9 +34,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="ja">
-      <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
-      >
+      <body className={`${geistSans.variable} ${geistMono.variable} ${ibm.className} antialiased`}>
         <Header />
         {children}
       </body>

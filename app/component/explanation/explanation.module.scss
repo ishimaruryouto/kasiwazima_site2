@@ -4,6 +4,7 @@
     position: relative;
     overflow: hidden;
     width: 100vw;
+    background: #9BB7C1;
 
     hei &::before {
         position: absolute;
@@ -15,6 +16,17 @@
         content: "";
         background-color: #3168dd;
         animation: wave linear 6s infinite;
+    }
+
+    p {
+        width: 40%;
+        font-size: 2rem;
+        margin: 0 auto;
+
+        .strong {
+            font-size: 2.2rem;
+            font-weight: bold;
+        }
     }
 }
 
