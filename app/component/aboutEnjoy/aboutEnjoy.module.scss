@@ -1,0 +1,131 @@
+@use "../../Scss/variables" as *;
+
+.h2 {
+    font-family: $text-font-family;
+    font-weight: bold;
+    font-size: 2.4rem;
+    margin-top: 220px;
+    padding: 0 80px;
+}
+
+.card_wrap {
+    display: flex;
+    justify-content: center;
+    font-family: $text-font-family;
+    gap: 400px;
+}
+
+.enjoy_card {
+    /* 👇 追加：最初は隠す */
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+
+    /* 👇 追加：スクロールで付与される */
+    &.is_active {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    /* 👇 追加：順番（遅延） */
+    &.step1 {
+        transition-delay: 0s;
+    }
+
+    &.step2 {
+        transition-delay: 0.18s;
+    }
+
+    &.step3 {
+        transition-delay: 0.36s;
+    }
+
+    &.step4 {
+        transition-delay: 0.54s;
+    }
+
+    h3 {
+        font-size: 2rem;
+        font-weight: bold;
+
+        &::before {
+            content: "・";
+        }
+    }
+
+    p {
+        font-size: 1.8rem;
+        padding-left: 18px;
+        line-height: 1.8;
+        margin-top: 10px;
+    }
+
+    img {
+        width: 440px;
+        height: 200px;
+        border-radius: 10px;
+        object-fit: cover;
+        margin-top: 50px;
+        margin-left: 18px;
+    }
+
+    &:nth-of-type(even) {
+        margin-top: 190px;
+    }
+
+    /* 👇 datatype → data-type に変更したからここも修正 */
+    &[data-type="walk"] {
+        margin-top: 50px;
+    }
+
+    &[data-type="view"] {
+        margin-top: 300px;
+    }
+}
+
+.dolphin_decors {
+    position: absolute;
+}
+
+.dolphin {
+    position: absolute;
+    width: 80px;
+    height: 80px;
+    opacity: 0.9;
+
+    // イルカ本体（svg or png）
+    background: url("/img/dolphin_icon.png") no-repeat center / contain;
+
+    // 波線（白いカーブ）を疑似要素で重ねる
+    &::before {
+        content: "";
+        position: absolute;
+        top: 5px;
+        left: -20px;
+        width: 100px;
+        height: 100px;
+        background: url("/img/sea_wave.png") no-repeat center / contain;
+    }
+
+    &:nth-child(1) {
+        top: 400px;
+        left: 25%;
+    }
+
+    &:nth-child(2) {
+        top: 650px;
+        left: 25%;
+        transform: rotateY(180deg);
+    }
+
+    &:nth-child(3) {
+        top: 900px;
+        left: 25%;
+    }
+}
+
+.dolphin_illust2 {
+    width: 400px;
+    margin-left: 200px;
+    padding-bottom: 120px;
+}

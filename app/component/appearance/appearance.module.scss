@@ -2,16 +2,23 @@
 
 .wrapper {
     position: relative;
-    font-family: $head-font-family;
+    font-family: $text-font-family;
+    font-weight: bold;
+
+    h2 {
+        font-family: $head-font-family;
+    }
 }
 
-/* イルカ動画エリア（背景） */
+.wrapper_bg {
+    background: linear-gradient(90deg, rgba(255, 255, 255, 0.00) 0%, rgba(255, 255, 255, .25) 100%);
+}
+
 .video_wrap {
     position: relative;
     width: 100%;
-    height: 100vh; // 背景として画面いっぱいならこれ
-
-    overflow: hidden; // 動画がはみ出しても隠す
+    height: 100vh;
+    overflow: hidden;
 
     video {
         position: absolute;
@@ -19,8 +26,8 @@
         left: 0;
         width: 100%;
         height: 100%;
-        object-fit: cover; // 背景ぽく見せる超重要！
-        z-index: -1; // 背景に回す
+        object-fit: cover;
+        z-index: -1;
     }
 
     p {
@@ -35,14 +42,14 @@
     }
 }
 
-/* 左側の大見出し “Today’s dolphin appearance rate” */
 .h2 {
     position: absolute;
     top: 140px;
     left: clamp(16px, 10vw, 140px);
-    margin: 0;
     color: #ffffff;
-    font-weight: 700;
+    font-family: $head-font-family;
+    font-size: $h1-text-size;
+    font-weight: 800;
     font-size: clamp(40px, 6vw, 80px);
     line-height: 1.2;
     max-width: 380px;
@@ -50,7 +57,6 @@
     text-shadow: 0 3px 12px rgba(0, 0, 0, 0.6);
 }
 
-/* 見出しのすぐ下に入るリード文 */
 .h2+p {
     position: absolute;
     top: 550px;
@@ -63,41 +69,35 @@
     text-shadow: 0 2px 8px rgba(0, 0, 0, 0.6);
 }
 
-/* 右側の「天気 / 水温 / 波 / 風 / 季節」ブロック */
 .appearance_wrap {
     position: absolute;
-    top: 200px;
+    top: 100px;
     right: clamp(32px, 12vw, 180px);
-    color: #ffffff;
+    color: #fff;
     z-index: 3;
-    font-size: 1.4rem;
-    line-height: 1.9;
+}
 
-    /* 右側の丸いイルカアイコン（GOOD / FAIR / POOR 切り替え） */
-    :global(img[alt^="イルカ出現率"]) {
-        position: absolute;
-        top: -50px;
-        // right: clamp(40px, 13vw, 200px);
-        border-radius: 50%;
+.badge {
+    width: 200px;
+    height: 200px;
+    border-radius: 50%;
+    overflow: hidden;
+    box-shadow: 0 18px 36px rgba(0, 0, 0, .35);
+
+    img {
+        width: 100%;
+        height: 100%;
         object-fit: contain;
-        z-index: 4;
-        box-shadow: 0 18px 36px rgba(0, 0, 0, 0.35);
     }
+}
 
-    ul {
-        position: absolute;
-        top: 200px;
-        left: 0;
-        line-height: 2.5;
-    }
+.metrics {
+    margin-top: 50px;
+    line-height: 3.5;
 
     li {
         display: flex;
         justify-content: space-between;
         font-size: 1.8rem;
-        gap: 32px;
-        white-space: nowrap;
     }
-
-
 }

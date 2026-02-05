@@ -1,43 +1,116 @@
 @use "../../Scss//variables" as *;
 
-.wave_wrap {
+.wave_wrapper {
     position: relative;
-    overflow: hidden;
-    width: 100vw;
-    background: #9BB7C1;
 
-    hei &::before {
+    .wave_bg {
         position: absolute;
-        top: -150%;
-        left: -50%;
-        border-radius: 50% 50% / 50% 70%;
-        width: 200%;
-        height: 200%;
-        content: "";
-        background-color: #3168dd;
-        animation: wave linear 6s infinite;
-    }
+        top: 0;
+        left: 0;
+        width: 100%;
+        overflow: hidden;
+        line-height: 0;
+        z-index: 10;
 
-    p {
-        width: 40%;
-        font-size: 2rem;
-        margin: 0 auto;
+        svg {
+            position: relative;
+            display: block;
+            width: calc(150% + 1.3px);
+            height: 165px;
+        }
 
-        .strong {
-            font-size: 2.2rem;
-            font-weight: bold;
+        .shape_fill {
+            fill: #9BB7C1;
+            will-change: transform;
+            animation-name: wave-move;
+            animation-timing-function: linear;
+            animation-iteration-count: infinite;
+            animation-direction: alternate;
+
+            /* 1番奥の波 */
+            &:nth-of-type(1) {
+                opacity: 0.2;
+                animation-duration: 18s;
+            }
+
+            /* 真ん中の波 */
+            &:nth-of-type(2) {
+                opacity: 0.25;
+                animation-duration: 12s;
+            }
+
+            /* 手前の波 */
+            &:nth-of-type(3) {
+                opacity: 0.3;
+                animation-duration: 8s;
+            }
         }
     }
 }
 
-
-
-@keyframes wave {
-    from {
-        transform: rotate(0deg);
+/* 波アニメーション */
+@keyframes wave-move {
+    0% {
+        transform: translateX(0);
     }
 
-    to {
-        transform: rotate(360deg);
+    100% {
+        transform: translateX(-20%);
+    }
+}
+
+.wave_wrap {
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 100vw;
+    height: 600px;
+    font-family: $text-font-family;
+    background: rgba($color: #4797AE, $alpha: .9);
+
+
+    .dolphins {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        z-index: 2;
+    }
+
+    .dolphin {
+        position: absolute;
+        width: 420px;
+        height: 260px;
+        opacity: 0.95;
+    }
+
+    /* 左下のイルカ */
+    .left {
+        left: 0px;
+        bottom: 0px;
+        transform: scaleX(-1);
+        background: url("/img/dolphin_illust.png") no-repeat center / contain;
+        z-index: 20;
+    }
+
+    /* 右上のイルカ */
+    .right {
+        right: 20px;
+        top: -30px;
+        background: url("/img/dolphin_illust3.png") no-repeat center / contain;
+        z-index: 20;
+    }
+
+    p {
+        width: 30%;
+        font-size: 2rem;
+        margin: 0 auto;
+        line-height: 2;
+
+        .strong {
+            font-weight: bold;
+        }
     }
 }

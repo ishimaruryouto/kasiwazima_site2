@@ -33,38 +33,33 @@ export default async function Appearance() {
     return (
         <>
             <div className={styles.wrapper}>
-                <div className={styles.video_wrap}>
-                    <video src="/img/top_dolphin.mov" autoPlay loop muted playsInline>
-                    </video>
+                <div className={styles.wrapper_bg}>
+                    <div className={styles.video_wrap}>
+                        <video src="/img/top_dolphin.mov" autoPlay loop muted playsInline>
+                        </video>
+                    </div>
+                    <h2 className={styles.h2}>
+                        Today's<br />
+                        dolphin<br />
+                        appearance<br />
+                        rate
+                    </h2>
+                    <p>柏島の海が教えてくれる、今日の出会いのチャンス。</p>
+
+                    <section className={styles.appearance_wrap}>
+                        <div className={styles.badge}>
+                            <Image src={statusImage.src} alt={statusImage.alt} width={200} height={200} />
+                        </div>
+
+                        <ul className={styles.metrics}>
+                            <li><span>天気</span><span>{dolphin.weatherLabel}</span></li>
+                            <li><span>水温</span><span>{dolphin.waterTemp} ℃</span></li>
+                            <li><span>波</span><span>{dolphin.waveHeight} m</span></li>
+                            <li><span>風</span><span>{dolphin.windSpeed} m/s</span></li>
+                        </ul>
+                    </section>
                 </div>
-                <h2 className={styles.h2}>
-                    Today's<br />
-                    dolphin<br />
-                    appearance<br />
-                    rate
-                </h2>
-                <p>柏島の海が教えてくれる、今日の出会いのチャンス。</p>
-
-                <section className={styles.appearance_wrap}>
-                    <h2>今日のイルカ出現しやすさ</h2>
-                    <p>{dolphin.label}</p>
-                    <p>スコア：{dolphin.totalScore}</p>
-
-                    {/* イルカの出現率を三段階で表示（現状は仮置きの固定） */}
-                    <Image
-                        src={statusImage.src}
-                        alt={statusImage.alt}
-                        width={200}
-                        height={200}
-                    />
-                    <ul>
-                        <li>天気：{dolphin.weatherLabel}</li>
-                        <li>水温：{dolphin.waterTemp} ℃</li>
-                        <li>波：{dolphin.waveHeight} m</li>
-                        <li>風：{dolphin.windSpeed} m/s</li>
-                    </ul>
-                </section>
-            </div>
+            </div >
         </>
     );
 }

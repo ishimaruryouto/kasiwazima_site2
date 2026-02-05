@@ -1,0 +1,60 @@
+@use "../../Scss/variables" as *;
+
+.wrapper {
+    width: 100vw;
+    height: 950px;
+    background-image: url("/img/top_about.jpeg");
+    background-size: cover;
+
+    p {
+        font-size: 1.2rem;
+        text-align: right;
+        padding-right: 80px;
+        margin-top: 60px;
+    }
+}
+
+
+.h2 {
+    font-family: $head-font-family;
+    font-size: $h1-text-size;
+    font-weight: 800;
+    padding-top: 260px;
+    padding-left: 80px;
+    line-height: 1.2;
+}
+
+
+.link_wrap {
+    display: flex;
+    justify-content: center;
+    margin-top: 297px;
+    font-family: $text-font-family;
+    font-weight: bold;
+
+    a {
+        display: inline-block;
+        position: relative;
+        font-size: $p-text-size;
+        text-align: center;
+        transition: 1s;
+
+        &::after {
+            background-color: #fefefe;
+            bottom: -4px;
+            content: "";
+            height: 1px;
+            left: 0;
+            position: absolute;
+            transform: scale(0, 1);
+            transform-origin: left top;
+            transition: transform .3s;
+            width: 100%;
+        }
+
+        &:hover::after {
+            transform: scale(1, 1);
+        }
+    }
+
+}

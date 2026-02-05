@@ -1,0 +1,21 @@
+import styles from "./aboutMainvisual.module.scss";
+import Link from "next/link";
+import Image from "next/image";
+
+export default function aboutMainvisual() {
+    return (
+        <>
+            <div className={styles.wrapper}>
+                <h1 className={styles.h1}>
+                    About<br />
+                    Kashiwazima
+                </h1>
+                <p className={styles.p}>高知県の最西端にある、小さな島。</p>
+                <div className={styles.video_wrap}>
+                    <video src="/img/about_mainvisual.mov" autoPlay loop muted playsInline>
+                    </video>
+                </div>
+            </div>
+        </>
+    );
+}

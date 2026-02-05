@@ -1,0 +1,92 @@
+@use "../../Scss/variables" as *;
+
+
+.wave_wrapper {
+    position: relative;
+    width: 100vw;
+
+    .wave_bg {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        overflow: hidden;
+        line-height: 0;
+        z-index: 10;
+
+        svg {
+            position: relative;
+            display: block;
+            width: calc(150% + 1.3px);
+            height: 165px;
+        }
+
+        .shape_fill {
+            fill: #fff;
+            will-change: transform;
+            animation-name: wave-move;
+            animation-timing-function: linear;
+            animation-iteration-count: infinite;
+            animation-direction: alternate;
+            opacity: 0.2;
+            animation-duration: 5s;
+        }
+    }
+}
+
+/* 波アニメーション */
+@keyframes wave-move {
+    0% {
+        transform: translateX(0);
+    }
+
+    100% {
+        transform: translateX(-20%);
+    }
+}
+
+
+.what_is_wrap {
+    background: #4797AE;
+    padding: 0 80px;
+    font-family: $text-font-family;
+
+    h2 {
+        font-size: 2.4rem;
+        font-weight: bold;
+        padding-top: 140px;
+    }
+
+    .what_is {
+        display: flex;
+        align-items: center;
+        justify-content: space-around;
+        margin-top: 100px;
+
+        p {
+            font-size: 1.6rem;
+            line-height: 2;
+        }
+
+        .img_container {
+            img {
+                border-radius: 10px;
+                animation: floating-y 1.8s ease-in-out infinite alternate-reverse;
+            }
+
+            @keyframes floating-y {
+                0% {
+                    transform: translateY(-5%);
+                }
+
+                100% {
+                    transform: translateY(5%);
+                }
+            }
+        }
+
+        &:nth-of-type(2) {
+            flex-direction: row-reverse;
+        }
+    }
+}
