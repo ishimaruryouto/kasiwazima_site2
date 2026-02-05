@@ -35,7 +35,7 @@ export default async function Appearance() {
             <div className={styles.wrapper}>
                 <div className={styles.wrapper_bg}>
                     <div className={styles.video_wrap}>
-                        <video src="/img/top_dolphin.mov" autoPlay loop muted playsInline>
+                        <video src="https://firebasestorage.googleapis.com/v0/b/kashiwazima-site.firebasestorage.app/o/top_dolphin.mov?alt=media&token=0f1dbd51-e7aa-408a-bce2-91a8a266f004" autoPlay loop muted playsInline>
                         </video>
                     </div>
                     <h2 className={styles.h2}>
